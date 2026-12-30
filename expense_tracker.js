@@ -7,8 +7,6 @@ function saveExpenses() {
 
 function loadExpenses() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  // your code: if saved is empty, return []
-  // otherwise, return the saved text as a real array
   if (saved === null) {
     return [];
   }
@@ -24,7 +22,6 @@ const totalElement = document.getElementById("total");
 function updateTotal(items) {
   let total = 0; // the calculator starts at zero
 
-  // your code: go through each expense and add its amount
   items.forEach(function (expense) {
     total += expense.amount;
     
@@ -40,7 +37,6 @@ function renderExpenses() {
   const selected = filterSelect.value;
 
   const visibleExpenses = expenses.filter(function (expense) {
-    // your code: return true if this expense should be shown
     if (selected === "All" || expense.category === selected) {
         return true;
     }    
